@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #000; /* fallback */
+            overflow: hidden; /* hide overflow for particles */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background image behind particles */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://tse1.mm.bing.net/th/id/OIP.PBuiIx5u0FOqXxs-blyxbQHaEK?pid=Api&P=0&h=180');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -2;
+        }
+
+        /* Canvas for particles */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            max-width: 500px;
+            margin: 20px;
+            animation: fadeInUp 1.2s ease-out;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .rakhi-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            border: 3px solid #fff;
+            animation: fadeIn 1.5s ease-out;
+            transition: transform 0.5s ease;
+        }
+
+        .rakhi-img:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .greeting {
+            font-family: 'Lobster', cursive;
+            font-size: 2.8em;
+            color: #4a148c;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            margin: 0;
+            animation: glowPulse 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes glowPulse {
+            0% {
+                text-shadow: 0 0 5px #ff80ab, 0 0 10px #ff4081, 0 0 15px #f50057;
+            }
+            100% {
+                text-shadow: 0 0 10px #ff4081, 0 0 20px #f50057, 0 0 30px #c51162;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px;
+            }
+            .greeting {
+                font-size: 2.2em;
+            }
+            .rakhi-img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Card Content -->
+    <div class="card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.VgviIB5Vz76jVlI4AOz_LwHaHa?pid=Api&P=0&h=180" alt="A beautiful Rakhi" class="rakhi-img">
+        <h1 class="greeting">Happy Rakshabandhan Naruto</h1>
+    </div>
+
+    <!-- Calm background music -->
+    <audio id="bg-music" loop>
+        <source src="https://pixabay.com/music/search/genre/modern%20classical/" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Autoplay background music on first click/tap
+        document.body.addEventListener('click', () => {
+            const music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play().catch(err => console.log("Autoplay blocked:", err));
+            }
+        });
+
+        // Floating particles animation
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particlesArray = [];
+        const colors = ['#FFD700', '#FF69B4', '#FFFFFF', '#FF4500'];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < 100; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+</html>
